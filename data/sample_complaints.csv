@@ -1,0 +1,7 @@
+complaint_id,description,location,category,priority,department,status
+CMP-A1B2,Massive pothole on main street causing accidents,123 Main St,Road,Critical,Road Maintenance,Open
+CMP-C3D4,Water pipe burst and flooding the sidewalk,456 Oak Ave,Water,High,Water Management,In Progress
+CMP-E5F6,Streetlights not working for 3 days,789 Pine Rd,Electricity,Medium,Electricity Department,Assigned
+CMP-G7H8,Garbage hasn't been collected in two weeks,321 Elm St,Waste,Medium,Waste Management,Resolved
+CMP-I9J0,Blocked drainage causing smell,654 Maple Dr,Drainage,Low,Drainage Department,Open
+CMP-K1L2,Fallen tree blocking the pathway,987 Birch Ln,Safety,High,Public Safety,Assigned

@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+motor
+pydantic
+pydantic-settings
+python-dotenv
+google-genai
+python-multipart
