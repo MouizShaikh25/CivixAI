@@ -1,9 +1,11 @@
 from fastapi import APIRouter, HTTPException, Depends
-from typing import List
+from pydantic import BaseModel
+from typing import List, Optional
 from datetime import datetime
 import uuid
 from app.database.mongodb import get_database
 from app.schemas.complaint import ComplaintCreate, ComplaintResponse, ComplaintUpdateStatus
+from app.services.ai_service import AIAnalyzer
 
 router = APIRouter(prefix="/api/complaints", tags=["Complaints"])
 
@@ -26,16 +28,16 @@ async def create_complaint(complaint: ComplaintCreate):
         "description": complaint.description,
         "location": complaint.location.model_dump(),
         "image_url": complaint.image_url,
-        "category": None,
-        "priority": None,
-        "department": None,
-        "summary": None,
-        "ai_reasoning": None,
-        "ai_confidence": None,
-        "ai_status": "pending",
-        "image_analysis": None,
-        "image_authenticity": None,
-        "image_consistency": None,
+        "category": complaint.category,
+        "priority": complaint.priority,
+        "department": complaint.department,
+        "summary": complaint.summary,
+        "ai_reasoning": complaint.ai_reasoning,
+        "ai_confidence": complaint.ai_confidence,
+        "ai_status": "completed" if complaint.category else "pending",
+        "image_analysis": complaint.image_analysis.model_dump() if complaint.image_analysis else None,
+        "image_authenticity": complaint.image_authenticity.model_dump() if complaint.image_authenticity else None,
+        "image_consistency": complaint.image_consistency.model_dump() if complaint.image_consistency else None,
         "status": "Open",
         "assigned_to": None,
         "created_at": now,
@@ -84,3 +86,13 @@ async def update_complaint_status(complaint_id: str, status_update: ComplaintUpd
         raise HTTPException(status_code=404, detail="Complaint not found")
         
     return result
+
+class AnalyzeRequest(BaseModel):
+    description: str
+    image_url: Optional[str] = None
+
+@router.post("/analyze")
+async def analyze_complaint_text(request: AnalyzeRequest):
+    result = AIAnalyzer.analyze_complaint(request.description, request.image_url)
+    return result
+

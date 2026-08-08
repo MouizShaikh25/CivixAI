@@ -28,6 +28,18 @@ class ComplaintCreate(BaseModel):
     description: str = Field(..., description="The main text of the complaint")
     location: Location
     image_url: Optional[str] = None
+    
+    category: Optional[str] = None
+    priority: Optional[str] = None
+    department: Optional[str] = None
+    
+    summary: Optional[str] = None
+    ai_reasoning: Optional[str] = None
+    ai_confidence: Optional[float] = None
+    
+    image_analysis: Optional[ImageAnalysis] = None
+    image_authenticity: Optional[ImageAuthenticity] = None
+    image_consistency: Optional[ImageConsistency] = None
 
 class ComplaintUpdateStatus(BaseModel):
     status: str # Open, Assigned, In Progress, Resolved, Rejected
