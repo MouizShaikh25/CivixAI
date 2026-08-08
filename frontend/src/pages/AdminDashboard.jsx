@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { getComplaints, updateComplaintStatus } from '../services/api';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { Filter, Search } from 'lucide-react';
 
 function AdminDashboard() {
