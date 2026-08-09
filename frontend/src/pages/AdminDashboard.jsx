@@ -1,6 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
 import { getComplaints, updateComplaintStatus } from '../services/api';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { Filter, Search } from 'lucide-react';
 
 function AdminDashboard() {
@@ -86,17 +85,8 @@ function AdminDashboard() {
       </div>
 
       {/* Chart */}
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-slate-200 mb-8 h-80">
-        <h2 className="text-lg font-semibold text-slate-800 mb-4">Complaints by Category</h2>
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={categoryData}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} />
-            <XAxis dataKey="name" />
-            <YAxis allowDecimals={false} />
-            <Tooltip />
-            <Bar dataKey="count" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
+      <div className="bg-white p-6 rounded-lg shadow-sm border border-slate-200 mb-8 h-80 flex items-center justify-center">
+        <p className="text-slate-500">Charts are temporarily disabled due to dependency issues.</p>
       </div>
 
       {/* Table */}

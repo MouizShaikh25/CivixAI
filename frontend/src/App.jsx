@@ -37,7 +37,7 @@ function App() {
         </main>
 
         <footer className="bg-slate-900 text-slate-400 py-8 text-center mt-auto">
-          <p>&copy; {new Date().getFullYear()} CivicAI. Hackathon Project.</p>
+          <p>&copy; {new Date().getFullYear()} CivicxAI. Hackathon Project.</p>
         </footer>
       </div>
     </Router>
