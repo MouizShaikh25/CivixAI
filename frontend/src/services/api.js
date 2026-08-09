@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:8000/api', // FastAPI backend default port
+  baseURL: 'https://civix-ai-fes5.vercel.app/api',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -13,7 +13,10 @@ export const submitComplaint = async (complaintData) => {
 };
 
 export const analyzeComplaint = async (description, imageUrl) => {
-  const response = await api.post('/complaints/analyze', { description, image_url: imageUrl });
+  const response = await api.post('/complaints/analyze', {
+    description,
+    image_url: imageUrl,
+  });
   return response.data;
 };
 
@@ -28,7 +31,10 @@ export const getComplaint = async (id) => {
 };
 
 export const updateComplaintStatus = async (id, status, assignedTo) => {
-  const response = await api.patch(`/complaints/${id}/status`, { status, assigned_to: assignedTo });
+  const response = await api.patch(`/complaints/${id}/status`, {
+    status,
+    assigned_to: assignedTo,
+  });
   return response.data;
 };
 
