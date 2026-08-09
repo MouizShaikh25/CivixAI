@@ -12,7 +12,7 @@ app = FastAPI(
 # Set up CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # For hackathon/development
+    allow_origins=["https://civix-ai-rho.vercel.app/"],  # For hackathon/development
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
